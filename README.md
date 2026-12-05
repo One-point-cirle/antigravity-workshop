@@ -9,6 +9,8 @@
 [![Runtime](https://img.shields.io/badge/Dependencies-Zero%20External%20Deps-10b981?style=flat-square)](#-快速安装)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](./LICENSE)
 
+**简体中文** | [English](./README.en.md)
+
 </div>
 
 ---

@@ -1,8 +1,8 @@
 {
   "name": "workshop",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "displayName": "创意工坊",
-  "description": "中文插件创意工坊：在侧边栏直接浏览中文目录、通过直连或镜像下载并一键安装到插件栏。",
+  "description": "中文插件创意工坊：零 Token 本地引擎，支持可视化生态仪表盘、中英语义对齐 GitHub 检索、自定义标签、原网页 README 翻译与一键订阅安装。",
   "author": {
     "name": "One-point-cirle"
   },

@@ -1,12 +1,14 @@
 <div align="center">
 
-# 🛠️ Antigravity Plugin Workshop
+<img src="./assets/logo.svg" alt="Antigravity Plugin Workshop Logo" width="88" height="88" />
 
-**A native "Steam Workshop"-style plugin store & subscription manager in the Google Antigravity sidebar**
+# Antigravity Plugin Workshop
 
-[![Platform](https://img.shields.io/badge/Built%20for-Google%20Antigravity-4f46e5?style=flat-square)](https://antigravity.google)
-[![Architecture](https://img.shields.io/badge/Architecture-Native%20Sidecar%20UI-0ea5e9?style=flat-square)](#-system-architecture)
-[![Runtime](https://img.shields.io/badge/Dependencies-Zero%20External%20Deps-10b981?style=flat-square)](#-quick-install)
+**A Zero-Token, Steam-Workshop-style sidebar plugin marketplace, semantic GitHub explorer, and subscription manager built natively for Google Antigravity.**
+
+[![Version](https://img.shields.io/badge/Version-v2.0.0-4f46e5?style=flat-square)](#-changelog)
+[![Architecture](https://img.shields.io/badge/Architecture-Native%20Sidecar-0ea5e9?style=flat-square)](#-architecture--project-structure)
+[![Token Cost](https://img.shields.io/badge/Runtime-0%20LLM%20Token-10b981?style=flat-square)](#-zero-llm-token-guarantee)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](./LICENSE)
 
 [简体中文](./README.md) | **English**
@@ -15,211 +17,178 @@
 
 ---
 
-> ### 💡 Why This Project?
->
-> **Built on Google Antigravity's native plugin and Sidecar architecture, specifically for Antigravity users.**
->
-> Right now, **Google Antigravity does not include a built-in sidebar "Workshop" for community plugins**, which leaves users dealing with a few common headaches:
-> 1. **No visual sidebar store**: There is no built-in panel to browse plugins by category, search GitHub, and subscribe/install with one click.
-> 2. **Network & mirror friction**: Downloading GitHub repos directly can time out in restricted network regions without automatic mirror fallback.
-> 3. **Documentation language barrier**: Most open-source skills and MCP servers only have English READMEs, forcing constant tab-switching to read or translate docs.
-> 4. **Missing manifests & restart friction**: Many community Skill/MCP repos lack Antigravity's `plugin.json`, causing manual installs to fail silently, and checking runtime dependencies (`npx` / `uvx`) is guesswork.
->
-> **Antigravity Plugin Workshop** embeds directly into the right sidebar (alongside `Swarm`) as a zero-dependency Antigravity Sidecar to solve all of these in one place.
+## 💡 Why Plugin Workshop?
+
+Managing community Skills, MCP servers, and Sidecars in **Google Antigravity** often involves friction across browsers, terminals, and local plugin folders:
+
+- **No built-in visual sidebar catalog** for browsing curated plugins by category, comparing stars/freshness/risk tiers, and subscribing with one click;
+- **Noisy cross-language GitHub search**: Chinese queries often return irrelevant repos, spam/off-topic repositories, mojibake descriptions, or untranslated READMEs;
+- **Installation & runtime friction**: unstable GitHub downloads, missing `plugin.json` manifests, Windows file-lock errors during extraction, and silent missing `npx` / `uvx` dependencies;
+- **Zero wasted AI tokens**: discovering plugins, translating docs, and organizing tags should run locally with **0 LLM token overhead**.
+
+**Plugin Workshop** embeds directly into Antigravity's right-hand `AUX_PANE` as a lightweight zero-dependency Sidecar covering **Visual Telemetry Dashboard + Semantic Search & Noise Filtering + Custom Tags + Native Web README Translator + One-Click Subscription & Runtime Diagnostics**.
 
 ---
 
-## ✨ Key Features
+## 🖼️ Core Modules Overview
 
-| Module | What It Does | Why It Matters |
-| :--- | :--- | :--- |
-| **🧭 Dual Tabs + 7 Categories** | **Discover (Workshop)** and **Installed (My Subscriptions)** views across *Agent Enhancement / Resource Search / Memory & Context / Channels & Notifications / Tool Integrations / Fun & Interactive / Curated Lists* | Find the right plugin by practical use case |
-| **🌐 Curated + Live GitHub Search** | 34+ curated plugins pinned at the top, plus **Discover More / Search GitHub** with paginated live search results that keep curated cards intact | Never limited to a static list |
-| **📖 In-Sidebar GitHub README + Image Proxy** | Click **View Original README in Sidebar** to render GitHub's native HTML README (tables, `<details>`, badges, and images) via a local image proxy, with built-in **One-Click Translate** (skipping code blocks) | Read full project docs without broken images or leaving the IDE |
-| **📑 Smart Summary Clamping** | List cards show a clean 3-line summary, while long descriptions tuck neatly into an expandable scrollable drawer | Keeps the feed tidy even for verbose repos |
-| **🗣️ Multi-Language Translation** | Translate descriptions and READMEs into **Simplified Chinese / Traditional Chinese / Bilingual (ZH+EN) / Original / 日本語 / 한국어** | Read in your preferred language or side-by-side |
-| **🚀 Mirror Acceleration + Fallback** | Supports `ghfast.top` mirror downloads with automatic fallback to direct GitHub; also supports pasting any GitHub repo URL to install | Higher install success rate across networks |
-| **🛡️ Isolated Unpack + Auto-Manifest** | Extracts updates in a sibling `workshop_tmp` directory to avoid Windows `ENOTEMPTY` file-lock errors, and auto-generates `plugin.json` when missing | Community repos work cleanly out of the box |
-| **🔍 Runtime Dependency Check** | Scans `mcp_config.json` / `mcp.json` / `skills/` on install to show whether a plugin is a ready-to-use Skill or needs `Node.js (npx)` / `uv (uvx)` | Know immediately if a runtime is missing |
-| **⚡ Hot Reload & Cold Restart** | Hot-reload the Workshop backend from the sidebar, or trigger an IDE refresh to mount newly installed plugins | Less manual closing and reopening |
-| **💾 Zero C-Drive Bloat (Windows)** | Automatically prefers non-system drives (`E:\` or `D:\`) and links via NTFS Junction to `~/.gemini/config/plugins` | Keeps your system drive clean |
-
----
-
-## 🖼️ Screenshots (1:1 Sidebar Capture)
+### 1. Interactive Visual Dashboard & Four Frosted-Glass Themes
 
 <table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>1. Discover: Curated Categories & Expandable Details</strong><br/><br/>
-      <img src="./docs/images/preview-discover.png" alt="Discover view and expandable drawer" width="360"/>
-    </td>
-    <td align="center" width="50%">
-      <strong>2. Live GitHub Search with Pagination</strong><br/><br/>
-      <img src="./docs/images/preview-github-live.png" alt="Live GitHub search results" width="360"/>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>3. In-Sidebar README Reader & One-Click Translate</strong><br/><br/>
-      <img src="./docs/images/preview-reader.png" alt="Sidebar README reader and translation" width="360"/>
-    </td>
-    <td align="center" width="50%">
-      <strong>4. Installed Manager & Runtime Dependency Check</strong><br/><br/>
-      <img src="./docs/images/preview-installed.png" alt="Installed plugins management view" width="360"/>
-    </td>
-  </tr>
+<tr>
+<td width="46%" valign="top">
+<img src="./docs/screenshots/01-dashboard-discover.png" alt="Visual Dashboard & Discover View" width="100%" />
+</td>
+<td width="54%" valign="top">
+
+- **Interactive SVG Donut Chart**: Displays category distribution across 34+ curated plugins (**click any slice to filter immediately**) and automatically switches to live **Star-tier distribution** after GitHub search.
+- **Dual Progress Rings & KPI Tiles**: Tracks local **Enabled Rate**, **Dependency Readiness**, curated count, active search batch size, and custom tags at a glance.
+- **Four High-Contrast Themes**: Includes **Pine Gold**, **Aurora**, **Cinnabar**, and **Cobalt**, synced with Antigravity host dark/light modes.
+- **Immediate Action Feedback**: **Refresh / Hot Reload / Cold Restart / Open Folder** all provide spinner states, non-blocking toasts, and an in-page confirmation modal (working reliably inside sandboxed sidecar iframes).
+
+</td>
+</tr>
 </table>
 
 ---
 
-## 🏗️ System Architecture
+### 2. Zero-Token Semantic Alignment, Content Sanitization & Five Sort Modes
 
-> The diagram below shows how the plugin runs on Antigravity's built-in `sidecar_sdk` (bundled inside the Antigravity desktop runtime—**no local Node.js or external npm packages required**):
+<table>
+<tr>
+<td width="46%" valign="top">
+<img src="./docs/screenshots/02-github-search-sort.png" alt="Semantic GitHub Search & Sort Modes" width="100%" />
+</td>
+<td width="54%" valign="top">
 
-<div align="center">
-  <img src="./docs/images/architecture.svg" alt="Antigravity Plugin Workshop Architecture" width="900"/>
-</div>
+- **CN↔EN Semantic Alignment & Relevance Scoring**: Local glossary + free translation dual-path search with multi-concept relevance filtering; also supports direct lookup via `https://github.com/owner/repo`, `owner/repo`, or user profile URLs.
+- **Automatic Content Sanitization**: Filters off-topic political spam repos (while keeping legitimate news/RSS tools), strips mojibake/garbled tails and Base64 noise, caps long summaries, and batch-translates non-Chinese descriptions.
+- **Manual Search Trigger & In-Place Sort Reload**: Triggers only on `Enter` or **Search** (zero IME lag). Supports **Stars / Relevance / Recently Updated / Forks / Random**, refreshing results directly beneath the toolbar with an update timestamp (no viewport jumping) and a manual **Reload** button (`nocache=1`).
+- **Color-Coded Metrics & Batch Pager**: Highlights usefulness tier, Star tier, Fork count, update freshness, and relevance score, paired with bottom **`← Prev` / `Next Batch →` / `Random Batch`** controls.
 
-<details>
-<summary>Expand Mermaid Flowchart</summary>
+</td>
+</tr>
+</table>
 
-```mermaid
-flowchart LR
-  UI["Antigravity Right Sidebar UI<br/>(index.html · AUX_PANE)"] -->|REST API| Backend["Local Sidecar Engine<br/>(main.mjs · Zero External Deps)"]
-  Backend -->|Search / Raw README| GitHub["GitHub Open-Source Repos"]
-  Backend -->|Mirror first / Direct fallback| Mirror["ghfast.top Mirror"]
-  Backend -->|Isolated unpack| Tmp["workshop_tmp Staging Dir"]
-  Tmp -->|Auto-generate plugin.json| Plugins["~/.gemini/config/plugins/<br/>(Junction to non-system drive)"]
-  Plugins -->|Scan skills / mcp_config| RuntimeCheck["inspectPluginRuntime()<br/>Check npx / uvx availability"]
-```
+---
 
-</details>
+### 3. Extensible Custom Tags, Card Tagging & Light-Mode High Contrast
+
+<table>
+<tr>
+<td width="46%" valign="top">
+<img src="./docs/screenshots/03-custom-tags-light.png" alt="Custom Tags & Light Theme" width="100%" />
+</td>
+<td width="54%" valign="top">
+
+- **User-Defined Category Tags**: Create custom tags right in the category bar (with 8 one-click presets such as Video, Image, Skills, Audio, Docs, Research, News, Desktop Pet), persisted locally in `user_tags.json`.
+- **Tag-Driven Search & Card Assignment**: Clicking a custom tag runs semantically aligned GitHub discovery; every card supports **`+Tag`** assignment for personal organization.
+- **Expandable Details Drawer**: Keeps cards compact while offering full descriptions, key features, scenarios, requirements, and risk alerts on demand.
+- **Dark & Light Theme Contrast Parity**: Distinct hover and active styles ensure legibility on both light and dark backgrounds.
+
+</td>
+</tr>
+</table>
+
+---
+
+### 4. In-Sidebar Native Web README Reader & One-Click Translation
+
+<table>
+<tr>
+<td width="46%" valign="top">
+<img src="./docs/screenshots/04-readme-reader.png" alt="In-Sidebar README Reader" width="100%" />
+</td>
+<td width="54%" valign="top">
+
+- **GitHub Web README Rendering**: Fetches and sanitizes GitHub's rendered `<article class="markdown-body">`, preserving tables, collapsible blocks, callouts, badges, and code fences.
+- **Local Image Proxy**: Routes remote images through `/api/proxy-img` with proxy/mirror fallback to prevent broken images in the sidebar.
+- **In-Place DOM Translation (Code-Safe)**: Translates prose nodes on the fly into Simplified/Traditional Chinese, Japanese, or Korean while automatically skipping `<pre>` and `<code>` blocks.
+
+</td>
+</tr>
+</table>
+
+---
+
+### 5. One-Click Subscription, Capability Breakdown & Runtime Diagnostics
+
+<table>
+<tr>
+<td width="46%" valign="top">
+<img src="./docs/screenshots/05-installed-manager.png" alt="Installed Plugin Manager" width="100%" />
+</td>
+<td width="54%" valign="top">
+
+- **Mirror Acceleration with Direct Fallback**: Downloads archives via mirror first and seamlessly falls back to direct GitHub; extracts inside an isolated external temp folder to prevent Windows `ENOTEMPTY` file-lock errors.
+- **Automatic `plugin.json` Synthesis**: Generates a valid Antigravity manifest automatically when subscribing to community Skill/MCP repos that lack one.
+- **Capability Breakdown & Dependency Checks**: Visualizes installed **MCP / Skills / Sidecar / Rules** composition, detects missing `Node.js (npx)` or `uv (uvx)` executables, and supports one-click **Enable / Disable / Update / Uninstall** and **Cold Restart**.
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## 📦 Quick Install
 
-### Prerequisites
+### Requirements
+1. **Google Antigravity** desktop app (with native `AUX_PANE` Sidecar support).
+2. **Zero external dependencies**: powered directly by Antigravity's built-in runtime and `sidecar_sdk`.
 
-- **Google Antigravity** desktop app (with native plugin & `AUX_PANE` Sidecar support).
-- **No external dependencies**—Workshop runs directly on Antigravity's built-in runtime and `sidecar_sdk` (no Node.js, Python, or `npm install` needed).
-
-### Option A: Windows One-Click Installer (Recommended · Saves C-Drive Space)
-
-1. Click **`Code`** → **`Download ZIP`** on this repo and extract it (or `git clone` to any folder).
-2. Open **PowerShell** in the extracted project root and run:
+### Windows (PowerShell · Recommended, Zero C-Drive Bloat)
 
 ```powershell
+git clone https://github.com/One-point-cirle/antigravity-workshop.git
+Set-Location antigravity-workshop
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-> **What the script does:**
-> - Checks for `E:\` or `D:\`, stores plugin files in `E:\AntigravityPlugins\workshop` (or `D:\AntigravityPlugins\workshop`), and creates an NTFS **Directory Junction** at `%USERPROFILE%\.gemini\config\plugins` so C: stays clean. (Pass `-TargetDrive "D:\MyPlugins"` to choose a custom path, or `-DirectCopy` to install directly on C:.)
-> - After installation, **fully quit and restart Google Antigravity**, then open **`Plugins` → `创意工坊` (Plugin Workshop)** in the right sidebar.
+> Automatically stores plugin files on `E:\` or `D:\` (if available) and links `%USERPROFILE%\.gemini\config\plugins` via NTFS Junction. Pass `-TargetDrive "D:\MyPlugins"` to customize or `-DirectCopy` to install directly to `C:`.
 
-### Option B: macOS / Linux Installer
+### macOS / Linux
 
 ```bash
+git clone https://github.com/One-point-cirle/antigravity-workshop.git
+cd antigravity-workshop
 chmod +x ./install.sh
 ./install.sh
 ```
 
-Installs to `~/.gemini/config/plugins/workshop/`. Restart Google Antigravity once after installing.
-
-### Option C: Manual Install
-
-Copy the following files into `%USERPROFILE%\.gemini\config\plugins\workshop\` (or `~/.gemini/config/plugins/workshop/` on macOS/Linux):
-
-```text
-workshop/
-├── plugin.json
-└── sidecars/
-    └── workshop_ui/
-        ├── sidecar.json
-        ├── package.json
-        ├── main.mjs
-        ├── index.html
-        └── catalog.json
-```
+Restart **Google Antigravity** once, then open **`+` → `创意工坊`** in the right-hand pane.
 
 ---
 
-## 🚀 How to Use
+## ⚡ Zero LLM Token Guarantee
 
-1. **Open the Sidebar**: In Google Antigravity, open the right auxiliary bar's Plugins menu (or click `+` next to the tabs) and select **创意工坊 (Plugin Workshop)**.
-2. **Browse Curated & Search GitHub**:
-   - Curated plugins appear at the top—filter them using any **category pill**.
-   - Enter keywords and click **Search GitHub**, or click **Discover More on GitHub** at the bottom to load additional pages while keeping curated cards visible.
-3. **Read Docs & Translate in the Sidebar**:
-   - Click **Details ∨** on any card for a quick summary, key features, use cases, and risk notes.
-   - Click **View Original README →** to read the full GitHub README inside the sidebar, use **One-Click Translate** at the top if desired, or click **Open in Browser ↗** to jump to GitHub.
-4. **Subscribe, Manage & Refresh**:
-   - Click **Subscribe / Install** (or paste any `https://github.com/owner/repo` URL into the top input bar).
-   - Switch to the **Installed** tab to **Disable / Enable / Update / Uninstall** plugins. When adding new MCP tools, click **Cold Restart** at the top so the host app reloads them.
+- `sidecar.json` explicitly sets `"allows_user_interactions": false` and registers no MCP tools, injecting **0 tokens** into your conversations.
+- All semantic alignment, relevance scoring, noise/mojibake sanitization, sorting, telemetry aggregation, custom tags, and runtime diagnostics execute locally in `main.mjs`.
 
 ---
 
-## ⚠️ Plugin Types & Runtime Notes
+## 🔧 Architecture & Project Structure
 
-Community repositories on GitHub generally fall into two categories:
-
-1. **Pure Skill / Rule / Index Repos (Ready Out of the Box ✅)**
-   - E.g., skill packs or curated `awesome-mcp-servers` lists. If a repo contains a `skills/` directory or Markdown docs without `plugin.json`, Workshop auto-generates the manifest so it works immediately.
-2. **MCP Server Plugins (Check Local Runtime ⚙️)**
-   - Many MCP servers launch via `npx` (Node.js) or `uvx` (Python `uv`). Workshop automatically scans `mcp_config.json` / `mcp.json` against your local `PATH` on install:
-   - If `Node.js` or `uv` is missing, the card displays a clear runtime notice (bundled `skills/` still work right away, and MCP tools activate once you install the missing runtime and restart).
-
----
-
-## 🛡️ Security & Disclaimer
-
-- This tool only provides **local plugin discovery, GitHub/mirror archive fetching, local manifest completion, and document translation**.
-- Community plugins found via **live GitHub search** or **external URLs** are maintained by their respective authors and are **not manually audited line-by-line**. Cards display source/risk badges (well-known orgs vs. community repos)—always review a repo's `README`, required environment variables, and permissions before enabling unknown MCP tools.
-
----
-
-## 📁 Repository Structure
-
-```text
-antigravity-plugin-workshop/
-├── .gitignore
-├── LICENSE                         # MIT License
-├── README.md                       # Chinese documentation
-├── README.en.md                    # English documentation
-├── install.ps1                     # Windows smart installer (NTFS Junction support)
-├── install.sh                      # macOS / Linux installer
-├── plugin.json                     # Antigravity plugin manifest
-├── docs/
-│   └── images/                     # Architecture diagram & sidebar screenshots
-└── sidecars/
-    └── workshop_ui/
-        ├── sidecar.json            # Sidecar AUX_PANE mount config
-        ├── package.json            # ESM module manifest
-        ├── main.mjs                # Zero-dep backend (catalog, GitHub search, mirror fetch, translate, runtime check)
-        ├── index.html              # Single-file responsive sidebar UI
-        └── catalog.json            # Curated plugin catalog
+```mermaid
+flowchart LR
+    UI["Antigravity Sidebar UI<br/>(index.html · AUX_PANE)"] <-->|Local REST API · 0 Token| BE["Zero-Dep Local Sidecar<br/>(main.mjs)"]
+    BE -->|Aligned Search / Sort / Cache| GH["GitHub Public API"]
+    BE -->|Sanitize / Mojibake Clean / Batch Translate| CLEAN["Content Purification Engine"]
+    BE -->|Mirror-First + Isolated Extract| PLUGINS["~/.gemini/config/plugins/"]
+    BE <-->|Local Persistence| DATA["subscriptions.json / user_tags.json"]
 ```
 
 ---
 
 ## 📋 Changelog
 
-### v1.1.0
-- **Native GitHub HTML README & Image Proxy**: `/api/readme` extracts GitHub's rendered `<article class="markdown-body">` (preserving tables, `<details>`, and formatting); `/api/proxy-img` routes images through system proxy / mirror to prevent broken images in the sidebar.
-- **In-Place DOM Translation**: Translates rendered HTML text nodes while automatically skipping code blocks, and avoids re-translating repos already written in Chinese.
-- **Summary Card Clamping**: `.card-summary` clamps to 3 lines (2 lines each in bilingual mode), placing full descriptions in a scrollable `max-height: 300px` drawer.
-
-### v1.0.0
-- Initial release: native Discover/Installed sidebar views, 7 categories, paginated live GitHub search, mirror acceleration with `ENOTEMPTY`-safe isolated unpacking, auto-generated `plugin.json`, `npx`/`uvx` runtime detection, and Windows non-system-drive Junction installer.
+| Version | Highlights |
+| :--- | :--- |
+| **v2.0.0** | Major UX & visual overhaul (0 LLM Token): interactive SVG donut/ring telemetry dashboard & 4 frosted-glass themes; CN↔EN semantic alignment, relevance verification, direct GitHub URL lookup, political spam & mojibake sanitization, and batched translation; 5 sort modes with in-place reload, manual reload button, and batch pagination; user-defined custom tags & card tagging; light/dark hover contrast fixes and full toast/modal feedback on all top actions. |
+| **v1.1.0** | Native GitHub HTML README rendering with local image proxy, code-safe in-place DOM translation, and 3-line summary clamping with scrollable detail drawers. |
+| **v1.0.0** | Initial release: dual Discover/Installed views, 7 curated categories, live GitHub search, mirror download with isolated extraction, auto `plugin.json` synthesis, `npx`/`uvx` detection, and Windows junction installer. |
 
 ---
 
 ## 🤝 Contributing
 
-Issues and Pull Requests are welcome:
-- Add high-quality plugins to `catalog.json`
-- Suggest reliable GitHub download mirrors
-- Improve Markdown/DOM translation formatting
-
-If this project saves you time finding and installing Antigravity plugins, consider giving it a ⭐ **Star**!
+Issues and Pull Requests are welcome! Licensed under [MIT](./LICENSE).

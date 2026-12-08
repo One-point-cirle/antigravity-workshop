@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="6" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2C24"/>
+      <stop offset="100%" stop-color="#0E1713"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="16" y1="16" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4CAF7A"/>
+      <stop offset="55%" stop-color="#5BB5C9"/>
+      <stop offset="100%" stop-color="#D9A05B"/>
+    </linearGradient>
+    <linearGradient id="cubeGrad" x1="30" y1="26" x2="66" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EE098"/>
+      <stop offset="100%" stop-color="#4CAF7A"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="2.5"/>
+  <circle cx="48" cy="48" r="31" stroke="rgba(76,175,122,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Isometric Plugin Module Cube -->
+  <path d="M48 23L69 35V59L48 71L27 59V35L48 23Z" fill="rgba(76,175,122,0.12)" stroke="url(#cubeGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M48 23V47M48 47L69 35M48 47L27 35" stroke="url(#cubeGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 47V71" stroke="#D9A05B" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Spark / Star Accent -->
+  <circle cx="48" cy="47" r="4.5" fill="#D9A05B"/>
+  <circle cx="69" cy="35" r="3" fill="#5BB5C9"/>
+  <circle cx="27" cy="35" r="3" fill="#4CAF7A"/>
+  <circle cx="48" cy="23" r="3" fill="#5EE098"/>
+</svg>
